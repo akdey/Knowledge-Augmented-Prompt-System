@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.2);
+  
+  --card: #ffffff;
+  --card-border: #e2e8f0;
+  
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  
+  --muted: #64748b;
+  --accent: #f1f5f9;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  
+  --primary: #818cf8;
+  --primary-glow: rgba(129, 140, 248, 0.15);
+  
+  --card: #0f172a;
+  --card-border: #1e293b;
+  
+  --glass: rgba(15, 23, 42, 0.8);
+  --glass-border: rgba(30, 41, 59, 0.5);
+  
+  --muted: #94a3b8;
+  --accent: #1e293b;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-[var(--card)] border border-[var(--card-border)] rounded-xl shadow-sm transition-all duration-300;
+  }
+  
+  .premium-card:hover {
+    @apply shadow-md border-[var(--primary)]/30;
+  }
+
+  .glass-panel {
+    @apply bg-[var(--glass)] border border-[var(--glass-border)] backdrop-blur-md rounded-2xl;
+  }
+
+  .glow-button {
+    @apply bg-[var(--primary)] text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 
+           hover:brightness-110 active:scale-95 shadow-[0_0_15px_var(--primary-glow)];
+  }
+
+  .context-badge {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 text-[var(--muted)];
+  }
+
+  .sidebar-link.active {
+    @apply bg-[var(--primary)]/10 text-[var(--primary)] font-semibold shadow-sm;
+  }
+
+  .trace-view {
+    @apply font-mono text-[11px] bg-[#020617] text-green-400 p-4 rounded-lg overflow-auto border border-white/10;
+  }
+}
+
+/* Custom Scrollbar for Premium Feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-[var(--muted)]/20 rounded-full hover:bg-[var(--muted)]/40;
+}

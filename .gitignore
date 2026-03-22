@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+.env
+
+# Databases & Data
+API/data/
+*.db
+*.sqlite3
+.chroma/
+TestDocs/ # Optional: user might want to keep these, but usually test data is gitignored or handled separately. 
+            # I'll keep it for now as per user's "create a folder TestDocs" request earlier, 
+            # but I'll ignore the actual data folder.
+
+# Node / JS
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project Specific
+API/uploads/
