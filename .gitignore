@@ -13,9 +13,7 @@ API/data/
 *.db
 *.sqlite3
 .chroma/
-TestDocs/ # Optional: user might want to keep these, but usually test data is gitignored or handled separately. 
-            # I'll keep it for now as per user's "create a folder TestDocs" request earlier, 
-            # but I'll ignore the actual data folder.
+# TestDocs/ # Optional
 
 # Node / JS
 node_modules/
